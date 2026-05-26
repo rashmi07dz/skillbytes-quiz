@@ -1,0 +1,12 @@
+import axios from "axios";
+const BASE = "http://localhost:8000/api";
+export const getExams = () => axios.get(`${BASE}/exams`);
+export const getSubjects = (examId) => axios.get(`${BASE}/exams/${examId}/subjects`);
+export const getChapters = (subjectId) => axios.get(`${BASE}/subjects/${subjectId}/chapters`);
+export const getQuestions = (chapterId) => axios.get(`${BASE}/chapters/${chapterId}/questions`);
+export const startQuiz = (data) => axios.post(`${BASE}/quiz/start`, data);
+export const submitAnswer = (data) => axios.post(`${BASE}/quiz/answer`, data);
+export const completeQuiz = (data) => axios.post(`${BASE}/quiz/complete`, data);
+export const getAnalyticsSummary = () => axios.get(`${BASE}/analytics/summary`);
+export const getPeakHours = () => axios.get(`${BASE}/analytics/peak-hours`);
+export const getCompletionRate = () => axios.get(`${BASE}/analytics/completion-rate`);
